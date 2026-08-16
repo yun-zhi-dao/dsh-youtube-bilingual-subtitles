@@ -10,19 +10,19 @@ function input(seq: number, text: string, nowMs: number, extra: Partial<Paramete
 describe('StreamingSegmenter', () => {
   it('repairs a growing half-word instead of duplicating it', () => {
     const engine = new StreamingSegmenter(config)
-    engine.ingest(input(0, 'we are build', 0))
-    const growing = engine.ingest(input(1, 'we are building a useful plugin', 300))
-    expect(growing.pendingSource).toBe('we are building a useful plugin')
-    const flushed = engine.ingest(input(2, 'we are building a useful plugin', 1_200, { flush: true }))
+    engine.ingest(input(0, 'captions become eas', 0))
+    const growing = engine.ingest(input(1, 'captions become easier to follow today', 300))
+    expect(growing.pendingSource).toBe('captions become easier to follow today')
+    const flushed = engine.ingest(input(2, 'captions become easier to follow today', 1_200, { flush: true }))
     expect(flushed.candidates).toHaveLength(1)
-    expect(flushed.candidates[0]?.source).toBe('we are building a useful plugin')
+    expect(flushed.candidates[0]?.source).toBe('captions become easier to follow today')
   })
 
   it('deduplicates rolling visible-caption overlap', () => {
     const engine = new StreamingSegmenter(config)
-    engine.ingest(input(0, 'today we test', 0))
-    const update = engine.ingest(input(1, 'we test youtube captions', 300))
-    expect(update.pendingSource).toBe('today we test youtube captions')
+    engine.ingest(input(0, 'automatic captions change', 0))
+    const update = engine.ingest(input(1, 'captions change during playback', 300))
+    expect(update.pendingSource).toBe('automatic captions change during playback')
   })
 
   it('ignores repeated DOM snapshots', () => {

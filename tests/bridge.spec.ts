@@ -83,6 +83,6 @@ describe('BridgeHttpRoute', () => {
       headers: { origin: options.extensionOrigin, authorization: `Bearer ${token}` },
     })
     expect(healthy.status).toBe(200)
-    await expect(healthy.json()).resolves.toMatchObject({ ok: true, version: '0.1.0-alpha.1' })
+    await expect(healthy.json()).resolves.toMatchObject({ ok: true, version: '0.1.0-alpha.2' })
   })
 })

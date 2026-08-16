@@ -14,7 +14,7 @@ Automatic captions often arrive as fragments, repeat words, and revise their las
 
 ## Highlights
 
-- Streaming correction handling: `we are build` becomes `we are building`, not two phrases.
+- Streaming correction handling: `captions become eas` becomes `captions become easier`, not two phrases.
 - Context-aware sentence segmentation instead of word-by-word translation.
 - English and translated lines rendered in an isolated Shadow DOM overlay.
 - DeepSeek API credentials stay inside Harness and never enter the extension.
@@ -31,15 +31,17 @@ Automatic captions often arrive as fragments, repeat words, and revise their las
 
 ## Quick start from a GitHub Release
 
-1. Download both release assets:
-   - `dsh-youtube-bilingual-subtitles-0.1.0-alpha.1.tgz`
-   - `dsh-youtube-bilingual-subtitles-chrome-0.1.0-alpha.1.zip`
+1. Open the [v0.1.0-alpha.2 release](https://github.com/yun-zhi-dao/dsh-youtube-bilingual-subtitles/releases/tag/v0.1.0-alpha.2) and download both assets:
+   - `dsh-youtube-bilingual-subtitles-0.1.0-alpha.2.tgz`
+   - `dsh-youtube-bilingual-subtitles-chrome-0.1.0-alpha.2.zip`
 2. Install the Harness bundle:
 
    ```powershell
-   dsh plugin --profile web add .\dsh-youtube-bilingual-subtitles-0.1.0-alpha.1.tgz
+   dsh plugin --profile web add .\dsh-youtube-bilingual-subtitles-0.1.0-alpha.2.tgz
    dsh web
    ```
+
+   Keep this terminal running while subtitles are in use.
 
 3. Extract the Chrome ZIP.
 4. Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the extracted folder containing `manifest.json`.

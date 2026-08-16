@@ -13,9 +13,9 @@
 YouTube 自动字幕经常碎成短片段，还会重复和回改：
 
 ```text
-we are build
-we are building
-we are building a useful plugin
+captions become eas
+captions become easier
+captions become easier to follow
 ```
 
 逐次翻译这些变化，中文会跳动、重复且不自然。本项目先稳定英文 token、消除重叠，再让 DeepSeek 结合前一句上下文进行智能分句和自然翻译。
@@ -41,24 +41,28 @@ we are building a useful plugin
 
 ### 第一步：下载两个文件
 
-- `dsh-youtube-bilingual-subtitles-0.1.0-alpha.1.tgz`
-- `dsh-youtube-bilingual-subtitles-chrome-0.1.0-alpha.1.zip`
+打开 [v0.1.0-alpha.2 下载页](https://github.com/yun-zhi-dao/dsh-youtube-bilingual-subtitles/releases/tag/v0.1.0-alpha.2)，下载：
+
+- `dsh-youtube-bilingual-subtitles-0.1.0-alpha.2.tgz`
+- `dsh-youtube-bilingual-subtitles-chrome-0.1.0-alpha.2.zip`
 
 ### 第二步：安装 Harness 插件
 
 在下载目录打开 PowerShell：
 
 ```powershell
-dsh plugin --profile web add .\dsh-youtube-bilingual-subtitles-0.1.0-alpha.1.tgz
+dsh plugin --profile web add .\dsh-youtube-bilingual-subtitles-0.1.0-alpha.2.tgz
 dsh web
 ```
 
 如果本机 `dsh` 没有加入 PATH，也可以使用部署时的完整路径：
 
 ```powershell
-E:\deepseek\bin\dsh.cmd plugin --profile web add .\dsh-youtube-bilingual-subtitles-0.1.0-alpha.1.tgz
+E:\deepseek\bin\dsh.cmd plugin --profile web add .\dsh-youtube-bilingual-subtitles-0.1.0-alpha.2.tgz
 E:\deepseek\bin\dsh.cmd web
 ```
+
+看到 `dsh web: http://127.0.0.1:3080` 后保持这个 PowerShell 窗口运行；关闭窗口后翻译服务也会停止。
 
 ### 第三步：加载 Chrome 扩展
 

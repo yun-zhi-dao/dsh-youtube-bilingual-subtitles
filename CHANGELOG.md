@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-alpha.2 - 2026-08-16
+
+- Reworded all public demo captions in a neutral project voice.
+- Added direct release links and clearer beginner startup guidance.
+- Refreshed the bundled demo image and release assets.
+
 ## 0.1.0-alpha.1 - 2026-08-16
 
 - Initial DeepSeek Harness bundle and loopback caption bridge.

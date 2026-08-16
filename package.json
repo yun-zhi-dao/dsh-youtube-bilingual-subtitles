@@ -1,6 +1,6 @@
 {
   "name": "dsh-youtube-bilingual-subtitles",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "description": "Natural bilingual YouTube captions powered by DeepSeek Harness",
   "type": "module",
   "main": "lib/index.js",

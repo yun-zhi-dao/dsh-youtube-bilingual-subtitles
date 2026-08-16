@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "DSH YouTube Bilingual Subtitles",
-  "version": "0.1.0.1",
-  "version_name": "0.1.0-alpha.1",
+  "version": "0.1.0.2",
+  "version_name": "0.1.0-alpha.2",
   "description": "Turn visible English YouTube captions into natural bilingual subtitles with DeepSeek Harness.",
   "minimum_chrome_version": "144",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzErOQQW2jz/SMQCJMalJTm2EAda77BMOIt+G5B4D1nzaQCNA7TKU8VJBOaoMJ8vg75pk3pTUV0Qh9M+I+a9rzi2gyL0PO0FkvMrg7UPcF9D5PGiRVswr6tV/7DWGuQgH6ta+caKNZIzhuMDhL/ZygQ48ExuHzjBwlKl0HN7YwPgG9Dv8OblrRfiEq+dfkJ5UZqX+iEc2O19Cd3Wh/aik9LdIXzMTjR+pXey8RPrYbIWPOsuKZP3ZuzF6Iouzit0rXCceckT/A1tP8mvXWG77q7SMk4mzBrc+L0d9O2AGQHjiXKWybCWrIXjjXw7EK0UNmH9yH2oISCtI3snNDc8PuwIDAQAB",

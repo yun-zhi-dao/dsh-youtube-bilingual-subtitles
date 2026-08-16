@@ -1,5 +1,5 @@
 export const PROTOCOL_SCHEMA = 'youtube-bilingual-v1' as const
-export const PLUGIN_VERSION = '0.1.0-alpha.1' as const
+export const PLUGIN_VERSION = '0.1.0-alpha.2' as const
 
 export const targetLanguages = {
   'zh-CN': '简体中文',

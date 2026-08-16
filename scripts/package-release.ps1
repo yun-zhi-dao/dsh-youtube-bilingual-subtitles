@@ -6,6 +6,10 @@ param(
 $ErrorActionPreference = 'Stop'
 $projectRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $outputRoot = [System.IO.Path]::GetFullPath($OutputDirectory)
+$packageManifest = Get-Content -LiteralPath (Join-Path $projectRoot 'package.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$version = $packageManifest.version
+$pluginArchive = Join-Path $outputRoot "$($packageManifest.name)-$version.tgz"
+$extensionZip = Join-Path $outputRoot "$($packageManifest.name)-chrome-$version.zip"
 
 [void](New-Item -ItemType Directory -Force -Path $outputRoot)
 
@@ -16,14 +20,13 @@ try {
 
     & corepack pnpm pack --pack-destination $outputRoot
     if ($LASTEXITCODE -ne 0) { throw 'Plugin package creation failed.' }
+    if (-not (Test-Path -LiteralPath $pluginArchive -PathType Leaf)) { throw "Plugin archive was not created: $pluginArchive" }
 
-    $extensionZip = Join-Path $outputRoot 'dsh-youtube-bilingual-subtitles-chrome-0.1.0-alpha.1.zip'
     if (Test-Path -LiteralPath $extensionZip) { Remove-Item -LiteralPath $extensionZip -Force }
     Compress-Archive -Path (Join-Path $projectRoot 'extension\*') -DestinationPath $extensionZip -CompressionLevel Optimal
 
     $hashFile = Join-Path $outputRoot 'SHA256SUMS.txt'
-    $lines = Get-ChildItem -LiteralPath $outputRoot -File |
-        Where-Object { $_.Name -ne 'SHA256SUMS.txt' } |
+    $lines = Get-Item -LiteralPath $pluginArchive, $extensionZip |
         Sort-Object Name |
         ForEach-Object {
             $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash.ToLowerInvariant()
