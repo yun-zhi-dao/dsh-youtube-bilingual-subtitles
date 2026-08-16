@@ -1,0 +1,73 @@
+{
+  "name": "dsh-youtube-bilingual-subtitles",
+  "version": "0.1.0-alpha.1",
+  "description": "Natural bilingual YouTube captions powered by DeepSeek Harness",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "files": [
+    "lib/**/*.js",
+    "lib/**/*.d.ts",
+    "extension/**",
+    "docs/images/demo.png",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "PRIVACY.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "validate:extension": "node scripts/validate-extension.mjs",
+    "check": "pnpm run typecheck && pnpm run test && pnpm run build && pnpm run validate:extension",
+    "prepare": "pnpm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yun-zhi-dao/dsh-youtube-bilingual-subtitles.git"
+  },
+  "homepage": "https://github.com/yun-zhi-dao/dsh-youtube-bilingual-subtitles#readme",
+  "bugs": {
+    "url": "https://github.com/yun-zhi-dao/dsh-youtube-bilingual-subtitles/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "youtube",
+    "captions",
+    "subtitles",
+    "translation",
+    "chrome-extension"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "packageManager": "pnpm@11.22.0",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.0.1",
+    "@deepseek-ai/dsh-host-webserver": "0.1.0-rc.6",
+    "@deepseek-ai/dsh-llm": "0.1.0-rc.6",
+    "@deepseek-ai/schemastery": "3.18.1"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.1",
+    "@deepseek-ai/dsh-host-webserver": "0.1.0-rc.6",
+    "@deepseek-ai/dsh-llm": "0.1.0-rc.6",
+    "@deepseek-ai/schemastery": "3.18.1",
+    "@types/node": "22.20.0",
+    "typescript": "6.0.3",
+    "vitest": "4.1.8"
+  }
+}

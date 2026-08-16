@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DSH 双语字幕 · 视觉演示</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <div class="aurora a"></div><div class="aurora b"></div>
+  <header>
+    <div class="brand"><span class="mark">DS</span><div><strong>DSH YouTube Bilingual Subtitles</strong><small>Natural captions, powered by DeepSeek Harness</small></div></div>
+    <span class="demo-badge">LOCAL DEMO · 示例数据</span>
+  </header>
+  <main>
+    <section class="stage">
+      <div class="player">
+        <div class="scene">
+          <div class="orb orb-a"></div><div class="orb orb-b"></div>
+          <div class="code-card"><span></span><span></span><span></span><span></span></div>
+          <div class="speaker"><div class="avatar">AI</div><div><b>Building useful AI tools</b><p>Streaming captions · live demo</p></div></div>
+        </div>
+        <div class="subtitles" id="subtitles">
+          <div class="source" id="source">Today we're building a useful plugin for YouTube.</div>
+          <div class="target" id="target">今天，我们要为 YouTube 开发一个实用插件。</div>
+          <div class="meta"><span class="pulse"></span>DeepSeek · 智能分句</div>
+        </div>
+        <div class="controls"><span>▶</span><div class="track"><i></i></div><span>🔊</span><span class="time">02:18 / 08:42</span><span class="cc">CC</span><span>⚙</span><span>⛶</span></div>
+      </div>
+      <div class="video-title"><div><h1>Build a real-time subtitle translator with AI</h1><p>Visible English captions → natural bilingual subtitles</p></div><span class="experimental">Open source · Experimental</span></div>
+    </section>
+    <aside>
+      <p class="eyebrow">CAPTION PIPELINE</p>
+      <h2>先理解整句，<br>再自然翻译。</h2>
+      <div class="flow">
+        <div class="step active"><span>01</span><div><b>捕获当前字幕</b><small>只读取 YouTube 已显示的 CC</small></div></div>
+        <div class="line"></div>
+        <div class="step active"><span>02</span><div><b>稳定前缀与去重</b><small>处理碎片、回改与重复词</small></div></div>
+        <div class="line"></div>
+        <div class="step active"><span>03</span><div><b>DeepSeek 智能分句</b><small>结合上下文生成自然译文</small></div></div>
+      </div>
+      <div class="privacy"><b>🔒 Local-first</b><p>API Key 留在 Harness；不发送视频标题、账号或浏览历史。</p></div>
+    </aside>
+  </main>
+  <footer><span>github.com/yun-zhi-dao/dsh-youtube-bilingual-subtitles</span><span>MIT · Chrome MV3 · DSH 0.1.0-rc.6</span></footer>
+  <script src="demo.js"></script>
+</body>
+</html>

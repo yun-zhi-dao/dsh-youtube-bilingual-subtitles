@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DSH 双语字幕设置</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <div class="mark">DS</div>
+      <div>
+        <h1>DSH YouTube Bilingual Subtitles</h1>
+        <p>让碎片化自动字幕变成更自然的双语句子</p>
+      </div>
+      <span class="badge">Experimental · v0.1</span>
+    </header>
+
+    <section class="card">
+      <h2>连接与翻译</h2>
+      <div class="grid">
+        <div class="field full">
+          <label for="endpoint">DeepSeek Harness 地址</label>
+          <input id="endpoint" type="text" spellcheck="false" value="http://127.0.0.1:3080">
+          <div class="help">只允许本机回环地址。API Key 保存在 Harness，不会进入扩展。</div>
+        </div>
+        <div class="field">
+          <label for="language">目标语言</label>
+          <select id="language">
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fontScale">字幕大小</label>
+          <input id="fontScale" type="range" min="0.75" max="1.5" step="0.05" value="1">
+          <div class="help"><span id="fontValue">100%</span></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="save" class="button" type="button">保存并测试连接</button>
+        <button id="demo" class="button secondary" type="button">打开视觉演示</button>
+        <span id="status" class="status" role="status"></span>
+      </div>
+    </section>
+
+    <section class="card grid">
+      <div class="row">
+        <div>
+          <label for="enabled">启用双语字幕</label>
+          <div class="help">关闭后不再读取或发送页面字幕。</div>
+        </div>
+        <label class="switch"><input id="enabled" type="checkbox" checked><span class="slider"></span></label>
+      </div>
+      <div class="row">
+        <div>
+          <label for="showSource">显示英文原文</label>
+          <div class="help">关闭后只显示翻译行。</div>
+        </div>
+        <label class="switch"><input id="showSource" type="checkbox" checked><span class="slider"></span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>三步开始使用</h2>
+      <ol class="steps">
+        <li>启动 DeepSeek Harness Web：<code>dsh web</code>。</li>
+        <li>点击上方“保存并测试连接”，看到绿色连接状态。</li>
+        <li>打开 YouTube 视频并开启英文 <strong>CC</strong> 字幕；双语字幕会出现在播放器底部。</li>
+      </ol>
+    </section>
+
+    <section class="card privacy">
+      <span>🔒</span>
+      <div><strong>隐私默认值：</strong>只把当前可见字幕文本发送到你本机的 Harness；不发送视频网址、标题、频道、账号和浏览历史；不包含遥测，字幕默认不落盘。</div>
+    </section>
+    <p class="help">扩展 ID：<span id="extensionId"></span></p>
+  </main>
+  <script src="options.js" type="module"></script>
+</body>
+</html>

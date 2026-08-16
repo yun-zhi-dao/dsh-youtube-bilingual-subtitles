@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.1.0-alpha.1 - 2026-08-16
+
+- Initial DeepSeek Harness bundle and loopback caption bridge.
+- Chrome MV3 extension with automatic pairing, options, popup, and visual demo.
+- Streaming overlap deduplication, partial-token repair, adaptive flush, and stale-sequence rejection.
+- Structured DeepSeek sentence segmentation and translation with strict source coverage validation.
+- Source-only fallback, bounded in-memory cache, privacy policy, security policy, tests, and release tooling.

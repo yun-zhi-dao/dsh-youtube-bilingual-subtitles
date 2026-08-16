@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DSH 双语字幕</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+  <header class="brand">
+    <div class="mark">DS</div>
+    <div><h1>DSH 双语字幕</h1><p>DeepSeek 智能分句翻译</p></div>
+  </header>
+  <section class="card row">
+    <div>
+      <label for="enabled">翻译已启用</label>
+      <div class="help">YouTube 开启英文 CC 后自动工作</div>
+    </div>
+    <label class="switch"><input id="enabled" type="checkbox" checked><span class="slider"></span></label>
+  </section>
+  <section class="card">
+    <div class="row">
+      <div style="display:flex;align-items:center;gap:10px"><span id="indicator" class="indicator"></span><span id="connection">正在检查 Harness…</span></div>
+    </div>
+    <div class="actions">
+      <button id="options" class="button" type="button">设置</button>
+      <button id="demo" class="button secondary" type="button">演示</button>
+    </div>
+  </section>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
