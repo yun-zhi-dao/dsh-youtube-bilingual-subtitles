@@ -85,4 +85,43 @@ describe('BridgeHttpRoute', () => {
     expect(healthy.status).toBe(200)
     await expect(healthy.json()).resolves.toMatchObject({ ok: true, version: '0.1.0-alpha.2' })
   })
+
+  it('accepts an authenticated host-permitted GET when Chromium omits Origin', async () => {
+    const base = await start()
+    const paired = await fetch(`${base}/pair`, { method: 'POST', headers: { origin: options.extensionOrigin } })
+    const token = (await paired.json() as { token: string }).token
+
+    const healthy = await fetch(`${base}/health`, { headers: { authorization: `Bearer ${token}` } })
+    expect(healthy.status).toBe(200)
+
+    const missingToken = await fetch(`${base}/health`)
+    expect(missingToken.status).toBe(401)
+    const wrongOrigin = await fetch(`${base}/health`, {
+      headers: { origin: 'chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', authorization: `Bearer ${token}` },
+    })
+    expect(wrongOrigin.status).toBe(403)
+
+    const missingPostOrigin = await fetch(`${base}/reset`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ sessionId: 'origin-check', epoch: 1 }),
+    })
+    expect(missingPostOrigin.status).toBe(403)
+  })
+
+  it('requires the fixed extension origin for CORS preflight', async () => {
+    const base = await start()
+    const allowed = await fetch(`${base}/health`, {
+      method: 'OPTIONS',
+      headers: { origin: options.extensionOrigin, 'access-control-request-method': 'GET' },
+    })
+    expect(allowed.status).toBe(204)
+    expect(allowed.headers.get('access-control-allow-origin')).toBe(options.extensionOrigin)
+
+    const rejected = await fetch(`${base}/health`, {
+      method: 'OPTIONS',
+      headers: { origin: 'https://www.youtube.com', 'access-control-request-method': 'GET' },
+    })
+    expect(rejected.status).toBe(403)
+  })
 })

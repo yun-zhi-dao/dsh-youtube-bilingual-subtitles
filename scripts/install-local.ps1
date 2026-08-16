@@ -2,14 +2,14 @@
 param(
     [string] $Profile = 'web',
     [string] $PackagePath = (Join-Path $PSScriptRoot '..'),
-    [string] $DshCommand = 'E:\deepseek\bin\dsh.cmd'
+    [string] $DshCommand = 'dsh'
 )
 
 $ErrorActionPreference = 'Stop'
 $resolvedPackage = [System.IO.Path]::GetFullPath($PackagePath)
 
 if (-not (Test-Path -LiteralPath $DshCommand -PathType Leaf)) {
-    $found = Get-Command dsh -ErrorAction SilentlyContinue
+    $found = Get-Command $DshCommand -ErrorAction SilentlyContinue
     if ($null -eq $found) { throw '找不到 dsh。请先安装 DeepSeek Harness，或用 -DshCommand 指定 dsh.cmd。' }
     $DshCommand = $found.Source
 }

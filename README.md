@@ -49,6 +49,7 @@ Automatic captions often arrive as fragments, repeat words, and revise their las
 6. Open a YouTube video, turn on English **CC**, and start watching.
 
 No API key is copied into Chrome. The extension automatically pairs with the loopback Harness plugin.
+The Harness package and Chrome ZIP must come from the same release. After an upgrade, restart `dsh web` and reload the unpacked extension on `chrome://extensions`.
 
 ## Local development
 
@@ -88,6 +89,14 @@ The extension has only these scopes:
 - permission: `storage`
 
 There is no remote JavaScript, `eval`, analytics, advertising, or background transcript database.
+
+## Troubleshooting
+
+| Symptom | Resolution |
+|---|---|
+| `HTTP 403` while testing the connection | Install the Harness package and Chrome ZIP from the same release, restart `dsh web`, then reload the unpacked extension. Versions before `0.1.0-alpha.2` also rejected a valid Chrome health check when Chromium omitted its Origin header. |
+| Harness is offline | Start `dsh web` and keep that terminal running. |
+| No captions detected | Turn on English CC in the YouTube player; some videos do not provide captions. |
 
 ## Known limitations
 

@@ -236,19 +236,25 @@ export class BridgeHttpRoute {
 
   readonly handle = async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
     try {
-      if (!this.allowOrigin(req, res)) return
-      this.cors(res)
+      const path = new URL(req.url ?? '/', 'http://127.0.0.1').pathname
       if (req.method === 'OPTIONS') {
+        if (!this.requireExtensionOrigin(req, res)) return
+        this.cors(res)
         res.writeHead(204)
         res.end()
         return
       }
 
-      const path = new URL(req.url ?? '/', 'http://127.0.0.1').pathname
       if (path === `${this.options.routePrefix}/pair` && req.method === 'POST') {
+        if (!this.requireExtensionOrigin(req, res)) return
+        this.cors(res)
         json(res, 200, { ok: true, token: this.accessToken, expiresOnRestart: true })
         return
       }
+      // Chromium may omit Origin on host-permitted GET requests. Pairing is the
+      // strict origin gate; every later request still requires its random token.
+      if (!this.allowMissingGetOrExtensionOrigin(req, res)) return
+      this.cors(res)
       if (!this.authorized(req)) {
         json(res, 401, { ok: false, code: 'UNAUTHORIZED', message: 'pair the extension again' })
         return
@@ -278,10 +284,17 @@ export class BridgeHttpRoute {
     }
   }
 
-  private allowOrigin(req: IncomingMessage, res: ServerResponse): boolean {
+  private requireExtensionOrigin(req: IncomingMessage, res: ServerResponse): boolean {
     const origin = req.headers.origin
     if (origin === this.options.extensionOrigin) return true
-    json(res, 403, { ok: false, code: 'ORIGIN_REJECTED' })
+    json(res, 403, { ok: false, code: 'ORIGIN_REJECTED', message: 'extension origin is not allowed' })
+    return false
+  }
+
+  private allowMissingGetOrExtensionOrigin(req: IncomingMessage, res: ServerResponse): boolean {
+    const origin = req.headers.origin
+    if (origin === this.options.extensionOrigin || (origin === undefined && req.method === 'GET')) return true
+    json(res, 403, { ok: false, code: 'ORIGIN_REJECTED', message: 'extension origin is not allowed' })
     return false
   }
 

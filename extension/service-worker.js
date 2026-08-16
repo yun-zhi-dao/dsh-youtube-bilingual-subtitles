@@ -61,7 +61,10 @@ async function tokenFor(endpoint, force = false) {
     cache: 'no-store',
     signal: AbortSignal.timeout(3_000),
   })
-  if (!response.ok) throw new Error(`Harness 配对失败（HTTP ${response.status}）`)
+  if (!response.ok) {
+    if (response.status === 403) throw new Error('扩展身份校验失败；请使用同一 Release 中的插件包与 Chrome 扩展')
+    throw new Error(`Harness 配对失败（HTTP ${response.status}）`)
+  }
   const payload = await response.json()
   if (typeof payload.token !== 'string' || payload.token.length < 20) throw new Error('Harness 返回了无效配对令牌')
   memoryToken = payload.token
@@ -87,7 +90,10 @@ async function bridgeFetch(path, init = {}, retry = true) {
     return bridgeFetch(path, init, false)
   }
   const payload = await response.json().catch(() => ({ ok: false, message: `HTTP ${response.status}` }))
-  if (!response.ok) throw new Error(payload.message || `Harness 请求失败（HTTP ${response.status}）`)
+  if (!response.ok) {
+    if (response.status === 403) throw new Error('扩展来源校验失败；请使用同一 Release 中的插件包与 Chrome 扩展')
+    throw new Error(payload.message || `Harness 请求失败（HTTP ${response.status}）`)
+  }
   return payload
 }
 

@@ -55,12 +55,7 @@ dsh plugin --profile web add .\dsh-youtube-bilingual-subtitles-0.1.0-alpha.2.tgz
 dsh web
 ```
 
-如果本机 `dsh` 没有加入 PATH，也可以使用部署时的完整路径：
-
-```powershell
-E:\deepseek\bin\dsh.cmd plugin --profile web add .\dsh-youtube-bilingual-subtitles-0.1.0-alpha.2.tgz
-E:\deepseek\bin\dsh.cmd web
-```
+如果 PowerShell 提示找不到 `dsh`，请先将 DeepSeek Harness 的 `bin` 目录加入 PATH，或把命令中的 `dsh` 换成当前设备上 `dsh.cmd` 的完整路径。仓库文档不预设安装盘符和目录。
 
 看到 `dsh web: http://127.0.0.1:3080` 后保持这个 PowerShell 窗口运行；关闭窗口后翻译服务也会停止。
 
@@ -80,6 +75,7 @@ E:\deepseek\bin\dsh.cmd web
 4. 打开 YouTube 视频并开启英文 **CC**。
 
 扩展会自动与本机插件配对，不需要复制 API Key 或访问令牌。
+Harness 插件包和 Chrome ZIP 必须来自同一个 Release。升级后需要重新启动 `dsh web`，并在 `chrome://extensions` 中点击扩展的“重新加载”。
 
 ## 从源码开发或安装
 
@@ -112,6 +108,7 @@ YouTube 当前可见字幕
 
 | 现象 | 处理方法 |
 |---|---|
+| “保存并测试连接”显示 `HTTP 403` | 安装同一个 Release 中的 Harness 插件包和 Chrome ZIP，重启 `dsh web`，再到 `chrome://extensions` 重新加载扩展。`0.1.0-alpha.2` 已修复 Chromium 省略 GET Origin 时的误拒绝。 |
 | 显示“请启动 DeepSeek Harness” | 运行 `dsh web`，然后在扩展设置中重新测试连接 |
 | 显示“请配置模型 Key” | 在 Harness 的 Settings → Models 中配置 DeepSeek 模型凭据 |
 | 没有检测到字幕 | 确认 YouTube 播放器已经开启英文 CC；并非所有视频都有字幕 |

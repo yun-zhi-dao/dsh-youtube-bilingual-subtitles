@@ -5,6 +5,8 @@
 - Reworded all public demo captions in a neutral project voice.
 - Added direct release links and clearer beginner startup guidance.
 - Refreshed the bundled demo image and release assets.
+- Fixed Chrome host-permitted health checks that omit the Origin header.
+- Removed development-machine paths from scripts and public documentation.
 
 ## 0.1.0-alpha.1 - 2026-08-16
 
